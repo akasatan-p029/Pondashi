@@ -1,5 +1,5 @@
 // ポン出しデッキ：オフラインで起動できるように画面ファイルを端末に保存する
-const CACHE = 'pondashi-v26';
+const CACHE = 'pondashi-v25';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -25,10 +25,8 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     try {
       const r = await fetch(req);
-      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r; }
-      // サイトが消えている・壊れている（404 など）ときも、保存済みがあればそれを使う
-      const hit = await caches.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' && (await caches.match('./index.html') || await caches.match('./')));
-      return hit || r;
+      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return r;
     } catch (err) {
       const hit = await caches.match(req, { ignoreSearch: true });
       if (hit) return hit;
