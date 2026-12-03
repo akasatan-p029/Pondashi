@@ -34,7 +34,6 @@ button:active{background:#1b1c1f}
 input[type=range]{accent-color:#7a7670;width:100%;min-height:32px}
 input[type=text],input[type=number]{width:100%;min-height:44px;font-size:16px;border:1px solid var(--ln2);border-radius:8px;background:#08090a;color:var(--hi);padding:0 10px}
 kbd{font:600 11px/1 "Hiragino Sans",sans-serif;padding:3px 5px;border-radius:4px;background:#000;color:var(--ink);border:1px solid var(--ln2)}
-#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:100}
 
 .top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px max(1.5vw,10px);background:var(--pn);border-bottom:1px solid var(--ln)}
 .brand{font-weight:700;font-size:15px;color:var(--mu);margin-right:4px;white-space:nowrap}
@@ -84,7 +83,16 @@ kbd{font:600 11px/1 "Hiragino Sans",sans-serif;padding:3px 5px;border-radius:4px
 .slot.empty.rowp span,.slot.empty.rowq span{display:none}
 body.show .slot.empty.rowp,body.show .slot.empty.rowq{visibility:visible}
 .stoprow.rowq{border:3px solid var(--sb);color:var(--sb);background:#2a1f06;font-weight:800}
-.stoprow{border:1px dashed #4a1a12;background:repeating-linear-gradient(135deg,transparent 0 8px,#140605 8px 16px);color:#a4483a;font-weight:600;font-size:13px;height:44px;align-self:center}
+.rpm{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px}
+.rbtn{min-height:28px;padding:0;font-size:16px;font-weight:700;line-height:1;color:var(--ink)}
+.rbtn.armed{background:var(--go);border-color:var(--go);color:#fff}
+.gapc{display:flex;align-items:center;justify-content:center}
+.gsw{width:100%;min-height:30px;padding:0;font-size:11px;font-weight:800;border-radius:16px;color:var(--mu);border-style:dashed}
+.gsw[aria-pressed=true]{background:var(--go);border:1px solid var(--go);color:#fff}
+.gstop{font-size:10px;font-weight:800;color:#a4483a;letter-spacing:.04em}
+.gapoff{height:30px;min-height:0;padding:0;border:1px dashed #1d1e21;background:none;color:#3c3d42;font-size:11px;border-radius:6px;align-self:center}
+.gapoff:hover{color:var(--mu);border-color:var(--ln2)}
+.stoprow{display:flex;align-items:center;justify-content:center;border:1px dashed #4a1a12;background:repeating-linear-gradient(135deg,transparent 0 8px,#140605 8px 16px);color:#a4483a;font-weight:700;font-size:13px;height:36px;border-radius:8px;align-self:center}
 
 .slot,.pad{position:relative;overflow:hidden;border-radius:8px;touch-action:manipulation;cursor:pointer}
 .slot{height:66px;padding:7px 32px 7px 10px;display:flex;flex-direction:column;justify-content:space-between}
@@ -109,12 +117,37 @@ body:not(.kbcur) .cur{outline:none}
 [data-cid].press{filter:brightness(1.35)}
 body.instant .slot[data-cid],body.instant .pad[data-cid]{touch-action:none}
 
-.pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
-.pad{aspect-ratio:4/3;padding:12px 36px 12px 12px;display:flex;flex-direction:column;justify-content:space-between}
-.pad .nm{font-size:18px;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
-.pad .tm{font-size:15px}.pad.on .tm{font-size:22px}
-.pad .num{position:relative;font-size:11px;color:var(--mu)}
-.addp{aspect-ratio:4/3;min-height:0}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pad{min-height:112px;padding:10px 12px;display:grid;grid-template-rows:auto 1fr auto;gap:4px;border-width:2px;background:color-mix(in srgb,var(--c) 12%,#0c0d0e);border-color:color-mix(in srgb,var(--c) 32%,#0c0d0e)}
+.pad .ph{position:relative;display:flex;align-items:center;gap:6px;min-height:26px;padding-right:30px}
+.pn{font-size:24px;font-weight:700;line-height:1;color:color-mix(in srgb,var(--c) 45%,var(--ink))}
+.pad .ph kbd{font-size:10px}.pmd{font-size:10px;color:var(--mu)}.pmu{color:#e0a92e}
+.plp{margin-left:auto;display:grid;place-items:center;width:34px;height:28px;border-radius:7px;background:color-mix(in srgb,var(--c) 30%,#000);border:1px solid color-mix(in srgb,var(--c) 60%,#000);color:color-mix(in srgb,var(--c) 35%,#fff)}
+.plp .lpi{width:22px;height:22px}
+.pad.on .plp{background:color-mix(in srgb,var(--c) 70%,#000);color:#fff}
+body.show .pad .ph{padding-right:0!important}
+.lpb{display:inline-flex;align-items:center;gap:3px;padding:2px 5px}.lpb .lpi{width:13px;height:13px}
+.nw .nn .lpi{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+.pad .nm{font-size:17px;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;align-self:center}
+.pt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--mu)}
+.pbar{position:relative;height:8px;border:1px solid color-mix(in srgb,var(--c) 45%,#222);border-radius:2px;overflow:hidden;background:#050505}
+.pbar .prog{background:color-mix(in srgb,var(--c) 80%,#fff 0%)}
+.pad.on{background:color-mix(in srgb,var(--c) 26%,#0c0d0e);border-color:color-mix(in srgb,var(--c) 90%,#fff 10%);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 60%,#000),0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.pad.on .pt{color:var(--hi)}.pad.on .pn{color:var(--hi)}
+.pad.on .nm::before{content:none}
+.pad.held{border-style:dashed;border-color:#e0a92e}.pad.held .pel{color:#e0a92e}
+.pad .ed{top:6px;right:6px}
+.pad.empty.pempty{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);place-items:stretch;place-content:stretch;padding:10px 12px;border:2px solid #17181b;background:#0a0b0c}
+.pad.pempty .pn{color:#2c2d31;text-align:left;justify-self:start}.pempty .pe{display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.06em;color:#2f3034}
+.pempty .es{display:none}body.show .pempty .ea{display:none}body.show .pempty .es{display:inline}
+body.show .pad.pempty{visibility:visible;pointer-events:none}
+.ptools.pdk{flex-direction:column;align-items:stretch;gap:8px}
+.pkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pkrow .seg{width:auto;display:inline-grid}.pmode{grid-template-columns:repeat(3,minmax(70px,auto))}
+.ptools .pft{display:inline-grid;grid-template-columns:repeat(5,minmax(46px,auto));width:auto}
+.ppa,.pco,.pfo{flex:1;min-height:58px;font-size:18px;font-weight:700}
+.ppa{color:#f0c35a;border-color:#6a5216;background:#17130a}.ppa.on{background:#e0a92e;color:#1a1100;border-color:#e0a92e}
+.addp{min-height:0}
 .slot.empty,.pad.empty{display:flex;align-items:center;justify-content:center;padding:0;text-align:center}
 .tdb{flex:1;min-height:34px;font-size:13px;font-weight:600;color:var(--hi);background:#08090a;padding:0 6px}.tdb.muted{color:var(--gol)}
 .mix{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;align-items:stretch}
@@ -147,11 +180,9 @@ body.padview #toast{bottom:calc(var(--pth,90px) + 12px)}
 .stools{justify-content:center}
 .sbig{flex:1;max-width:640px;min-height:64px;font-size:21px;font-weight:700;color:var(--hi);background:#16171a;border-color:#55565b}
 .sbig.stopping-now{background:var(--god);border-color:var(--go);color:var(--gol)}
-.pfo,.pco{min-height:56px;min-width:150px;font-size:17px;font-weight:700}
 .pfo{color:var(--hi);border-color:#4a4b50;background:#16171a}.pfo small{font-weight:500;font-size:12px;color:var(--mu);margin-left:4px}
 .pco{background:var(--god);border-color:var(--go);color:var(--gol)}
-.ptools .pft{display:flex;width:auto}.pft button{min-width:48px}
-@media(max-width:700px){.pfo,.pco{flex:1;min-width:0}.ptools .pft{width:100%;display:grid;grid-template-columns:repeat(5,1fr)}}
+@media(max-width:700px){.pads{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pad{min-height:104px;padding:8px}.pn{font-size:20px}.pad .nm{font-size:14px}.pt{font-size:11px;gap:5px}.plp{width:28px;height:24px}.plp .lpi{width:18px;height:18px}.pkrow .seg{flex:1}.ptools .pft{grid-template-columns:repeat(5,1fr)}.pmode{grid-template-columns:repeat(3,1fr)}.pkrow .seg button{font-size:13px;padding:0 2px}.pmd{display:none}.pad .ph{gap:4px;padding-right:26px}.pad .ph kbd{padding:2px 4px}.ppa,.pco,.pfo{min-height:52px;font-size:16px}}
 .note{font-size:12px;color:var(--mu);margin:12px 0 0}
 
 .insp{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(380px,100%);overflow:auto;background:var(--pn);border-left:1px solid var(--ln2);
@@ -188,12 +219,12 @@ body.show .ed,body.show .addp,body.show .ed-only,body.show .help{display:none}
 body.show .empty,body.show .addt,body.show .addr,body.show .scn{visibility:hidden}
 body.show .slot{height:74px}
 
-@media(max-width:700px){.mvm{display:none}.mv{width:auto;flex:1 1 80px}.tabs{flex:1 1 210px}.tabs button{min-width:0;flex:1;padding:0 6px}.top .go{flex:0 0 auto;min-width:96px}.stopall,#genbtn,#editbtn{padding:0 12px}.go{flex:1;max-width:none;flex-direction:column;justify-content:center;gap:0;font-size:17px;line-height:1.15;padding:0 10px}.go small{max-width:100%}.sp{display:none}.pads{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{display:none}.nw{width:170px}}
+@media(max-width:700px){.mvm{display:none}.mv{width:auto;flex:1 1 80px}.tabs{flex:1 1 210px}.tabs button{min-width:0;flex:1;padding:0 6px}.top .go{flex:0 0 auto;min-width:96px}.stopall,#genbtn,#editbtn{padding:0 12px}.go{flex:1;max-width:none;flex-direction:column;justify-content:center;gap:0;font-size:17px;line-height:1.15;padding:0 10px}.go small{max-width:100%}.sp{display:none}.brand{display:none}.nw{width:170px}}
 /* スマホ横向きなど高さが低い画面：上のバーを1段に、下のボタンと枠を小さく */
 /* iPad 縦・中くらいの幅：上のバーを「タブ・GO・停止」と「音量・明るさ・設定」の2段にそろえる */
-@media(min-width:701px) and (max-width:1100px) and (min-height:501px){.sp{display:block;flex:0 0 100%;height:0}.mv{width:auto;flex:1 1 140px;max-width:220px}}
+@media(min-width:701px) and (max-width:1100px) and (min-height:501px){.brand{display:none}.top{flex-wrap:nowrap}.mv{width:auto;flex:1 1 120px;max-width:200px}}
 /* iPad など大きい画面：指で押しやすい大きさに */
-@media(min-width:744px) and (min-height:700px){.slot{height:80px}.slot .nm{font-size:15px}.on .tm{font-size:16px}.scl{min-height:46px}.strip{flex:1 0 92px;max-width:150px}}
+@media(min-width:744px) and (min-height:700px){.pad{min-height:150px}.pad .nm{font-size:19px}.pt{font-size:14px}.slot{height:80px}.slot .nm{font-size:15px}.on .tm{font-size:16px}.scl{min-height:46px}.strip{flex:1 0 92px;max-width:150px}}
 @media(max-height:500px) and (min-width:560px){
 .brand,.mvm{display:none}
 .top{padding:4px max(1vw,8px);gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -209,18 +240,47 @@ body.show .slot{height:74px}
 .th{padding:4px;gap:2px}.tbtn{min-height:22px}.tdb,.stp{min-height:28px}
 .sc{gap:1px}.scl{min-height:34px}.scn{min-height:16px}
 .ptools{padding:5px calc(max(1vw,8px) + env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) calc(max(1vw,8px) + env(safe-area-inset-left))}
-.sbig{min-height:42px;font-size:17px}.pfo,.pco{min-height:42px;font-size:15px;min-width:120px}.pft button{min-height:38px}
-.pads{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-.pad,.addp{aspect-ratio:auto;height:92px}.pad{padding:8px 34px 8px 10px}.pad .nm{font-size:15px;-webkit-line-clamp:2}.pad.on .tm{font-size:18px}
+.sbig{min-height:42px;font-size:17px}.ppa,.pfo,.pco{min-height:40px;font-size:15px}.pft button,.pmode button{min-height:36px}.ptools.pdk{flex-direction:row;flex-wrap:wrap}.pdk .pkrow{flex:1 1 auto}
+.pads{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pad,.addp{min-height:84px;height:auto}.pad{padding:6px 8px}.pn{font-size:18px}.pad .nm{font-size:14px;-webkit-line-clamp:1}.pt{font-size:11px}
 .strip{gap:4px;padding:6px 5px}.mute,.mute-sp{min-height:28px;height:28px}.zero{min-height:28px}.dbv{padding:2px 0;font-size:14px}.fz{padding:10px 0}
 .board .mixseg{margin-bottom:6px}.board .mixseg button{min-height:32px}
 body.mixview .now{display:none}.zero,.tk.mn{display:none}.strip{grid-template-rows:auto auto minmax(0,1fr) auto}body.mixview .board{padding-top:6px}body.mixview .note{display:none}
 }
+/* セッションのクリップの大きさ S / M / L（M はこれまでの大きさ） */
+.sg.sz-s{grid-template-columns:56px repeat(var(--n),minmax(112px,1fr)) 40px;min-width:calc(100px + var(--n)*117px);gap:4px}
+.sg.sz-s .slot{height:50px;padding:5px 26px 5px 8px}.sg.sz-s .slot .nm{font-size:12px}.sg.sz-s .mt{font-size:10px}.sg.sz-s .tm,.sg.sz-s .on .tm{font-size:12px}
+.sg.sz-s .lpb{font-size:0;padding:2px 3px;gap:0}.sg.sz-s .mt>span:not(.tm){display:none}.sg.sz-s .scl{min-height:32px;font-size:12px}.sg.sz-s .ed{min-height:24px;width:22px}
+.sg.sz-l{grid-template-columns:76px repeat(var(--n),minmax(210px,1fr)) 50px;min-width:calc(140px + var(--n)*216px);gap:7px}
+.sg.sz-l .slot{height:100px;padding:10px 36px 10px 12px}.sg.sz-l .slot .nm{font-size:19px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sg.sz-l .mt{font-size:13px}.sg.sz-l .tm{font-size:16px}.sg.sz-l .on .tm{font-size:20px}.sg.sz-l .scl{min-height:54px;font-size:15px}.sg.sz-l .lpb .lpi{width:16px;height:16px}
+@media(min-width:744px) and (min-height:700px){.sg.sz-s .slot{height:58px}.sg.sz-l .slot{height:118px}}
+@media(max-height:500px) and (min-width:560px){.sg.sz-s .slot{height:42px}.sg.sz-l .slot{height:76px}.sg.sz-l .slot .nm{font-size:16px;-webkit-line-clamp:1}}
+/* パッドの大きさ S / M / L（M はこれまでの大きさ） */
+.psz{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mu)}
+.ptop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 10px}.ptop .psz{margin:0}
+.psb{min-height:40px;color:var(--mu);font-size:13px}.psb b{color:var(--hi);margin:0 4px;font-size:15px}
+.plh{margin:8px 0 0;font-size:14px;color:var(--hi)}
+.plist{display:grid;gap:6px}
+.pitem{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;background:#08090a;border:1px solid var(--ln);border-radius:8px;padding:6px 6px 6px 10px}
+.pitem span{display:grid;min-width:0}.pitem b{color:var(--hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pitem small{font-size:11px;color:var(--mu)}
+.pitem button{min-height:38px}
+.board .psz .seg{display:inline-grid;width:auto;grid-template-columns:repeat(3,52px)}
+.pads.ps-s{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ps-s .pad{min-height:84px;padding:6px 8px;gap:2px}.ps-s .pn{font-size:17px}.ps-s .pad .nm{font-size:13px;-webkit-line-clamp:2}.ps-s .pt{font-size:10px;gap:4px}.ps-s .pbar{height:6px}
+.ps-s .plp{width:24px;height:20px}.ps-s .plp .lpi{width:15px;height:15px}.ps-s .pad .ph{min-height:20px}.ps-s .pempty .pe{font-size:11px}
+.pads.ps-l{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ps-l .pad{min-height:170px;padding:14px 16px}.ps-l .pn{font-size:32px}.ps-l .pad .nm{font-size:22px;-webkit-line-clamp:3}.ps-l .pt{font-size:16px}.ps-l .pbar{height:10px}
+.ps-l .plp{width:42px;height:34px}.ps-l .plp .lpi{width:26px;height:26px}
+@media(min-width:744px) and (min-height:700px){.ps-s .pad{min-height:110px}.ps-l .pad{min-height:220px}.ps-l .pad .nm{font-size:24px}}
+@media(max-width:700px){.pads.ps-s{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.ps-s .pad{min-height:76px;padding:5px 6px}.ps-s .pn{font-size:15px}.ps-s .pad .nm{font-size:11px}.ps-s .pel,.ps-s .pad .ph kbd{display:none}.ps-s .pt{grid-template-columns:minmax(0,1fr) auto}
+.pads.ps-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ps-l .pad{min-height:140px;padding:12px}.ps-l .pn{font-size:28px}.ps-l .pad .nm{font-size:18px}.ps-l .pt{font-size:13px}}
+@media(max-height:500px) and (min-width:560px){.pads.ps-s{grid-template-columns:repeat(7,minmax(0,1fr))}.ps-s .pad{min-height:66px}.ps-s .pel{display:none}.ps-s .pt{grid-template-columns:minmax(0,1fr) auto}
+.pads.ps-l{grid-template-columns:repeat(4,minmax(0,1fr))}.ps-l .pad{min-height:110px;padding:8px 10px}.ps-l .pn{font-size:22px}.ps-l .pad .nm{font-size:17px;-webkit-line-clamp:2}.psz{margin-bottom:6px}.board .psz .seg button{min-height:32px}}
 @media(prefers-reduced-motion:reduce){.on .nm::before,.stopping{animation:none}.insp{transition:none}}
 </style>
 </head>
 <body>
-<div id="dim" aria-hidden="true"></div>
 <header class="top">
   <div class="brand">ポン出しデッキ</div>
   <div class="tabs" role="tablist">
@@ -228,16 +288,12 @@ body.mixview .now{display:none}.zero,.tk.mn{display:none}.strip{grid-template-ro
     <button role="tab" id="tab-p" data-view="p" aria-selected="false">Pads</button>
     <button role="tab" id="tab-m" data-view="m" aria-selected="false">Mix</button>
   </div>
-  <button class="go" id="go" title="スペースキー">GO <small id="gonext">—</small></button>
   <button class="stopall" id="stopall" title="Esc：フェードアウトで全停止 / Shift+Esc：即停止">Stop All</button>
   <span class="sp"></span>
   <label class="mv mvm">音量<input type="range" id="mvol" min="0" max="2" step="0.01" aria-label="マスター音量"></label>
-  <label class="mv">明るさ<input type="range" id="bright" min="0.2" max="1" step="0.05" value="1" aria-label="画面の明るさ"></label>
-  <button id="midi" class="ed-only">Connect MIDI</button>
-  <button id="genbtn" aria-pressed="false" title="ピンクノイズ・ホワイトノイズ・サイン波">Test Signal</button>
+  <button id="genbtn" aria-pressed="false" title="基準信号：ピンクノイズ・ホワイトノイズ・サイン波">Signal</button>
   <button id="editbtn" aria-pressed="false" title="押すと曲の読み込みや設定ができます。もう一度押すと編集を終えて、誤操作を防ぐ状態に戻ります">Edit</button>
 </header>
-<div class="now" id="now" aria-label="再生中"></div>
 <main class="board" id="board"><div id="load">準備中…</div></main>
 <div class="scrim" id="scrim"></div>
 <aside class="insp" id="insp" aria-label="設定"></aside>
@@ -248,19 +304,27 @@ body.mixview .now{display:none}.zero,.tk.mn{display:none}.strip{grid-template-ro
   <div>クリップを押す … 再生（押し方はクリップごとにトリガー / トグル / ゲート）</div>
   <div><kbd>⋯</kbd> か右クリック … クリップの設定（ループ・キー割当・MIDI割当・フェード・開始/終了）</div>
   <div>空きスロットを押す／音声ファイルをドロップ … 読み込み（複数なら下へ順に並ぶ）</div>
-  <div><kbd>Space</kbd> GO（赤枠の行を一斉再生して次の行へ。停止行に来たら全停止）　<kbd>Enter</kbd> 赤枠のクリップだけ再生</div>
+  <div><kbd>Space</kbd> 画面下の再生ボタンと同じ（Session：NEXT の行を再生して次へ。停止行に来たら全停止）　<kbd>Enter</kbd> 赤枠のクリップだけ再生</div>
   <div><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 赤枠（カーソル）を表示して移動。↑↓ で選んだ行が NEXT になります。画面に触れると赤枠は消えます</div>
-  <div>行の ▶ … その行を一斉再生。もう一度押すと停止し、次の行が READY に（GO / Space で再生）</div>
-    <div><kbd>Esc</kbd> フェードアウトで全停止　<kbd>Shift</kbd>+<kbd>Esc</kbd> 即停止　上の帯の音を押すとその音だけ停止</div>
-  <div>画面下の大きなボタン・GO（Space）・行に割り当てたキー … どれも「NEXT（黄）の行を再生して次へ」。止めたい所には停止行を入れておくと、そこで全停止します。NOW（緑）は再生中の行です</div>
+  <div>行の ▶ … その行を一斉再生。もう一度押すと停止し、次の行が READY に（画面下の再生ボタン / Space で再生）</div>
+    <div><kbd>Esc</kbd> フェードアウトで全停止　<kbd>Shift</kbd>+<kbd>Esc</kbd> 即停止</div>
+  <div>行の追加・削除 … Edit 中に行の左の ＋（下に空の行を追加）/ −（その行を削除。クリップがある行は2回押し）</div>
+  <div>停止の入れ方 … Edit 中は Session の行と行の間に OFF / ON が出ます。ON にした所で全トラックがフェードアウトして止まります</div>
+  <div>画面下の大きなボタン・Space キー・行に割り当てたキー … どれも「NEXT（黄）の行を再生して次へ」。止めたい所には停止行を入れておくと、そこで全停止します。NOW（緑）は再生中の行です</div>
   <div>Mix … 上の Session / Pads で切り替え。Session はトラックごと＋マスター、Pads はパッド1つずつ＋パッド合計＋マスターの縦フェーダー。dB 表示とレベルメーター付き。セッションのトラック名の下の dB 表示を押しても開きます</div>
-  <div>パッド画面の Fade Out … 鳴っているパッドだけを選んだ秒数でフェードアウト。Cut Out … 即停止（セッション側の音はそのまま）</div>
-  <div>同じトラック内は1曲だけ鳴ります。パッドは何個でも同時に鳴りますが、「クロスフェード乗り移り」を ON にしたパッド同士は入れ替わります。</div>
-  <div>基準信号 … ピンクノイズ・ホワイトノイズ・サイン波を dBFS 指定で出力。L/R 個別も可（マスター音量は通りません）</div>
+    <div>同じトラック内は1曲だけ鳴ります。パッドの鳴り方は Pads 画面下で選びます：Poly＝重ねて鳴る、Mono＝新しいパッドで前が止まる、X-Fade＝選んだ秒数でクロスフェード</div>
+  <div>Preset … Session と Pads それぞれの左上（別々に保存されます）。Session は組み込みの Demo、Pads は Drum Kit も読み込めます。今の Pads を名前を付けて保存、保存したものや組み込みの Drum Kit を読み込み、All Clear で全部空に</div>
+  <div>Load Drum Kit to Pads … Pads 1〜16 を合成ドラム（Kick / Snare / Clap / Hi-Hat / Tom / Crash / Ride など）に入れ替えます。キー 1〜0 で 1〜10 番が鳴ります</div>
+  <div>ボタンの大きさ … Edit 中に、Session 画面の上の「Clip size」、Pads 画面の上の「Pad size」で S / M / L から選べます</div>
+  <div>Pads の Pause … 鳴っているパッドを一時停止し、もう一度押すと続きから再開。Stop は即停止、Fade Out は選んだ秒数でフェードアウト（セッションの音はそのまま）</div>
+  <div>Signal（基準信号） … ピンクノイズ・ホワイトノイズ・サイン波を dBFS 指定で出力。L/R 個別も可（マスター音量は通りません）</div>
   <div>Edit … 押している間だけ、曲の読み込み・クリップや行の設定・追加ができます。もう一度押すと編集ボタンが隠れ、本番中の押し間違いを防ぎます。</div>
   <div>音声と設定はこの端末の中に自動保存されます。最初に入っている音は動作確認用の合成サンプルです。</div>
   <div>タッチの鳴らし方 … 「Play on Release」は指を離したときに鳴り、スクロールで指が動いたときは鳴りません（ゲートのクリップは 0.12 秒押し続けると鳴ります）。「Instant」は触れた瞬間に鳴る代わりに、クリップの上からはスクロールできません。</div>
+  <div>MIDI … MIDI キーボードやパッドをつなぐときに押してください（Chrome / Edge。iPhone・iPad のブラウザでは使えません）</div>
+  <div class="row"><button id="midi">Connect MIDI</button></div>
   <div class="row"><button id="touchbtn">Touch: Play on Release</button></div>
+  <div class="row"><button id="drumkit">Load Drum Kit to Pads</button></div>
   <div class="row"><button id="reset" class="danger">Clear All &amp; New</button><span class="st" id="st"></span></div>
   </div>
 </details>
@@ -308,7 +372,10 @@ function newProject(){return{rows:8,master:.9,
 function newClip(name,buf,color){return{id:uid(),name,buf,color,loop:false,mode:'trigger',vol:1,fi:0,fo:.3,inS:0,outS:0,key:null,midi:null}}
 function eachClip(fn){P.tracks.forEach((t,ti)=>t.clips.forEach((c,r)=>c&&fn(c,{type:'s',t:ti,r,tid:t.id})));P.pads.forEach((c,i)=>c&&fn(c,{type:'p',i}))}
 function findClip(id){let f=null;eachClip((c,w)=>{if(c.id===id)f={clip:c,where:w}});return f}
-function gcAudio(){const used=new Set();eachClip(c=>used.add(c.buf));for(const k of [...BUF.keys()])if(!used.has(k)){BUF.delete(k);del('audio',k)}}
+function usedBufs(){const used=new Set();eachClip(c=>used.add(c.buf));(P.presets||[]).forEach(p=>p.pads.forEach(c=>c&&used.add(c.buf)));(P.sesPresets||[]).forEach(p=>p.tracks.forEach(t=>t.clips.forEach(c=>c&&used.add(c.buf))));return used}
+function gcAudio(){const used=usedBufs();for(const k of [...BUF.keys()])if(!used.has(k)){BUF.delete(k);del('audio',k)}
+  tx('audio',o=>o.getAllKeys()).then(ks=>{if(ks)ks.forEach(k=>{if(!used.has(k))del('audio',k)})})}
+async function ensureBuf(id){if(BUF.has(id))return true;const ab=await get('audio',id);if(!ab)return false;try{BUF.set(id,await decode(ab));return true}catch(e){return false}}
 function clipLen(c){const b=BUF.get(c.buf);if(!b)return 0;const a=Math.min(c.inS||0,b.duration);const e=c.outS>a?Math.min(c.outS,b.duration):b.duration;return e-a}
 
 /* ---------- 再生エンジン ---------- */
@@ -360,17 +427,18 @@ function launch(id,o={}){
   const v=V.get(id);
   if(v&&!v.stopping){if(c.mode==='toggle'&&!o.force){stopClip(id);return}stopClip(id,.015)}
   if(f.where.type==='s')for(const[oid,ov]of V)if(oid!==id&&ov.where.type==='s'&&ov.where.tid===f.where.tid)stopClip(oid);
-  let fi=c.fi;
-  if(f.where.type==='p'&&c.xf){const xt=Math.max(.05,c.xft??2);let any=false;
-    for(const[oid,ov]of V){if(oid===id||ov.where.type!=='p'||ov.stopping)continue;const oc=findClip(oid);if(oc&&oc.clip.xf){stopClip(oid,xt);any=true}}
-    if(any)fi=Math.max(fi,xt)}
+  let fi=o.resume?.05:c.fi;
+  if(f.where.type==='p'&&!o.resume){const pm=P.padMode||'poly';
+    if(pm==='mono'){for(const[oid,ov]of V)if(oid!==id&&ov.where.type==='p'&&!ov.stopping)stopClip(oid,.04)}
+    else if(pm==='xfade'){const xt=Math.max(.05,P.padFade??2);let any=false;for(const[oid,ov]of V)if(oid!==id&&ov.where.type==='p'&&!ov.stopping){stopClip(oid,xt);any=true}if(any)fi=Math.max(fi,xt)}}
   const inS=Math.min(c.inS||0,b.duration-.01),end=c.outS>inS?Math.min(c.outS,b.duration):b.duration,len=end-inS;
   const src=ctx.createBufferSource();src.buffer=b;const g=ctx.createGain();src.connect(g);g.connect(bus(f.where));
   const now=ctx.currentTime+.005;
   const tv=c.mute?0:c.vol;
   if(fi>0){g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(tv,now+fi)}else g.gain.setValueAtTime(tv,now);
-  if(c.loop){src.loop=true;src.loopStart=inS;src.loopEnd=end;src.start(now,inS)}else src.start(now,inS,len);
-  const voice={src,g,t0:now,len,end,loop:c.loop,where:f.where,stopping:false};
+  const off=Math.max(0,Math.min(o.offset||0,c.loop?len*100:len-.01));   // 一時停止からの再開位置
+  if(c.loop){src.loop=true;src.loopStart=inS;src.loopEnd=end;src.start(now,inS+(off%len))}else src.start(now,inS+off,len-off);
+  const voice={src,g,t0:now-off,len,end,loop:c.loop,where:f.where,stopping:false};
   if(f.where.type==='p'){const an=ctx.createAnalyser();an.fftSize=1024;g.connect(an);voice.an=an}
   src.onended=()=>{if(V.get(id)===voice){V.delete(id);paint()}};
   V.set(id,voice);paint();
@@ -378,7 +446,7 @@ function launch(id,o={}){
 function stopClip(id,fade){const v=V.get(id);if(!v||v.stopping)return;const c=findClip(id);const fo=Math.max(.01,fade??(c?c.clip.fo:.05));const now=ctx.currentTime;
   v.stopping=true;v.g.gain.cancelScheduledValues(now);v.g.gain.setValueAtTime(v.g.gain.value,now);v.g.gain.linearRampToValueAtTime(0,now+fo);
   try{v.src.stop(now+fo+.02)}catch(e){}paint()}
-function stopAll(fade){for(const id of [...V.keys()])stopClip(id,fade);genStop()}
+function stopAll(fade){for(const id of [...V.keys()])stopClip(id,fade);genStop();paused=[];updPause()}
 
 /* ---------- 基準信号 ---------- */
 const GEN={type:'pink',freq:1000,db:-20,ch:'both',nodes:null};
@@ -407,11 +475,12 @@ function genStart(){wake();if(GEN.nodes)genStop(true);
 function genStop(quiet){const N=GEN.nodes;if(!N)return;GEN.nodes=null;const t=ctx.currentTime;
   N.out.gain.cancelScheduledValues(t);N.out.gain.setValueAtTime(N.out.gain.value,t);N.out.gain.linearRampToValueAtTime(0,t+.08);
   try{N.src.stop(t+.1)}catch(e){}setTimeout(()=>{try{N.mg.disconnect()}catch(e){}},300);if(!quiet)updGen()}
-function updGen(){const b=$('#genbtn');const on=!!GEN.nodes;b.setAttribute('aria-pressed',on);b.textContent=on?`● ${GSHORT[GEN.type]} ${GEN.db}dB`:'Test Signal';
+function updGen(){const b=$('#genbtn');const on=!!GEN.nodes;b.setAttribute('aria-pressed',on);b.textContent=on?`● ${GSHORT[GEN.type]} ${GEN.db}dB`:'Signal';
   if(sel&&sel.kind==='gen')renderInsp()}
 function stopTrack(tid){for(const[id,v]of V)if(v.where.tid===tid)stopClip(id)}
 let sceneOn=null,ready=null,goEnd=false;
 const isStop=r=>!!(P.scenes[r]&&P.scenes[r].stop);
+const rn=r=>{let n=0;for(let i=0;i<=r&&i<P.rows;i++)if(!isStop(i))n++;return n};
 function rowUsable(n){return isStop(n)||P.tracks.some(t=>t.clips[n])}
 function nextRow(r){let n=r+1;while(n<P.rows&&!rowUsable(n))n++;return n<P.rows?n:null}
 function stbyRow(){if(goEnd)return null;let r=ready!=null?ready:cur.r;if(!rowUsable(r))r=nextRow(r);return r}
@@ -428,52 +497,103 @@ function playRow(r){wake();
 function launchScene(r){
   if(sceneOn===r&&rowPlaying(r)){P.tracks.forEach(t=>{const c=t.clips[r];if(c)stopClip(c.id)});sceneOn=null;advance(r);return}
   playRow(r)}
+const cp=o=>JSON.parse(JSON.stringify(o));
+function keySet(of){const sk=new Set();if(of==='s'){P.tracks.forEach(t=>t.clips.forEach(c=>c&&c.key&&sk.add(c.key.c)));P.scenes.forEach(x=>x&&x.key&&sk.add(x.key.c))}else P.pads.forEach(c=>c&&c.key&&sk.add(c.key.c));return sk}
+function stopSide(k){if(k==='p'){paused=[];for(const[id,v]of V)if(v.where.type==='p')stopClip(id,.05)}else{for(const[id,v]of V)if(v.where.type==='s')stopClip(id,.05);sceneOn=null;ready=null;goEnd=false;cur={t:0,r:0}}}
+function emptyTracks(){return newProject().tracks}
+const PCFG={
+  p:{title:'Pads Preset',what:'Pads',other:'Session',desc:'パッドの並び・音源・音量・ループ・キー・モードがまとめて入ります。',builtin:['Drum Kit','組み込み・16音'],
+     list:w=>{if(w&&!P.presets)P.presets=[];return P.presets||[]},cur:()=>P.padPreset,setCur:n=>{P.padPreset=n},has:()=>P.pads.some(Boolean),count:p=>p.pads.filter(Boolean).length+' pads',
+     snap:nm=>({name:nm,mode:P.padMode||'poly',fade:P.padFade??3,pads:P.pads.map(c=>c?cp(c):null)}),
+     clear:()=>{stopSide('p');P.pads=Array(16).fill(null);P.padPreset=null}},
+  s:{title:'Session Preset',what:'Session',other:'Pads',desc:'トラック・各行のクリップ・停止の帯・行のキー・大きさがまとめて入ります。',builtin:['Demo','組み込み・BGM / SE のサンプル'],
+     list:w=>{if(w&&!P.sesPresets)P.sesPresets=[];return P.sesPresets||[]},cur:()=>P.sesPreset,setCur:n=>{P.sesPreset=n},has:()=>P.tracks.some(t=>t.clips.some(Boolean)),
+     count:p=>p.tracks.reduce((n,t)=>n+t.clips.filter(Boolean).length,0)+' clips・'+p.tracks.length+' tracks',
+     snap:nm=>({name:nm,rows:P.rows,size:P.sesSize||'m',tracks:P.tracks.map(t=>cp(t)),scenes:cp(P.scenes)}),
+     clear:()=>{stopSide('s');const np=newProject();P.tracks=np.tracks;P.rows=np.rows;P.scenes=np.scenes;P.sesPreset=null}}};
+async function presetLoad(k,v){stopSide(k);
+  if(k==='p'){
+    if(v==='builtin'){toast('Drum Kit を読み込み中…');await loadDrums();P.padPreset='Drum Kit'}
+    else{const p=(P.presets||[])[+v];if(!p)return;const sk=keySet('s');let miss=0;
+      P.pads=await Promise.all(p.pads.map(async c=>{if(!c)return null;const n=cp(c);n.id=uid();if(n.key&&sk.has(n.key.c))n.key=null;if(!await ensureBuf(n.buf))miss++;return n}));
+      P.padMode=p.mode||'poly';P.padFade=p.fade??3;P.padPreset=p.name;if(miss)toast(`${miss} 個の音源が見つかりませんでした`)}
+  }else{
+    if(v==='builtin'){toast('Demo を読み込み中…');await loadSesDemo()}
+    else{const p=(P.sesPresets||[])[+v];if(!p)return;const pk=keySet('p');let miss=0;
+      P.tracks=await Promise.all(p.tracks.map(async t=>{const n=cp(t);n.id=uid();n.clips=await Promise.all(n.clips.map(async c=>{if(!c)return null;c.id=uid();if(c.key&&pk.has(c.key.c))c.key=null;if(!await ensureBuf(c.buf))miss++;return c}));return n}));
+      P.rows=p.rows;P.scenes=cp(p.scenes).map(x=>{x=x||{key:null,midi:null};if(x.key&&pk.has(x.key.c))x.key=null;return x});P.sesSize=p.size||'m';P.sesPreset=p.name;if(miss)toast(`${miss} 個の音源が見つかりませんでした`)}
+  }
+  gcAudio();save();render();toast(`「${k==='p'?P.padPreset:P.sesPreset}」を読み込みました`)}
+function deleteRow(r){if(P.rows<2)return;P.tracks.forEach(t=>{const x=t.clips[r];if(x)stopClip(x.id,.05);t.clips.splice(r,1)});P.scenes.splice(r,1);P.rows--;if(sceneOn!=null){if(sceneOn===r)sceneOn=null;else if(sceneOn>r)sceneOn--}ready=null;goEnd=false;cur.r=Math.min(cur.r>r?cur.r-1:cur.r,P.rows-1);gcAudio()}
 function insertRow(at,stop){P.rows++;P.tracks.forEach(t=>t.clips.splice(at,0,null));P.scenes.splice(at,0,{key:null,midi:null,stop:!!stop});if(sceneOn!=null&&sceneOn>=at)sceneOn++;ready=null;goEnd=false}
 
 /* ---------- 描画 ---------- */
+const LOOPI='<svg class="lpi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H19"/><path d="M15.5 2.5 19 6l-3.5 3.5"/><path d="M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H5"/><path d="M8.5 21.5 5 18l3.5-3.5"/></svg>';
+const fmtS=s=>{s=Math.max(0,s);if(s<10)return fmt(s);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};   // 10秒未満は 0:00.6 のように小数まで
+function padTile(c,i){const cls='pad'+(pcur===i?' cur':'');
+  if(!c)return`<div class="${cls} empty pempty" data-i="${i}" data-empty><span class="pn">${i+1}</span><span class="pe"><span class="ea">+ Audio</span><span class="es">No Sound</span></span></div>`;
+  const ok=!!BUF.get(c.buf),m=c.mode!=='trigger'?`<span class="pmd">${MODES[c.mode][0]}</span>`:'';
+  return`<div class="${cls}${sel&&sel.id===c.id?' sel':''}" data-i="${i}" data-cid="${c.id}" style="--c:${esc(c.color)}">
+    <div class="ph"><span class="pn">${i+1}</span>${c.key?`<kbd>${esc(c.key.l)}</kbd>`:''}${m}${c.mute?'<b class="lp pmu">MUTE</b>':''}${c.loop?`<span class="plp" title="ループ">${LOOPI}</span>`:''}</div>
+    <span class="nm">${esc(c.name)}</span>
+    <div class="pt"><span class="pel">0:00</span><span class="pbar"><i class="prog"></i></span><span class="ptot">${ok?fmtS(clipLen(c)):'未読込'}</span></div>
+    <button class="ed" data-act="edit" data-id="${c.id}" aria-label="${esc(c.name)} を編集">⋯</button></div>`}
+let paused=[];
+function pausePads(){if(paused.length){const L=paused;paused=[];L.forEach(p=>launch(p.id,{force:true,resume:true,offset:p.pos}));updPause();return}
+  const now=ctx.currentTime;for(const[id,v]of V){if(v.where.type!=='p'||v.stopping)continue;const e=Math.max(0,now-v.t0);if(!v.loop&&e>=v.len)continue;paused.push({id,pos:v.loop?e%v.len:e});stopClip(id,.05)}
+  if(!paused.length)toast('鳴っているパッドがありません');updPause()}
+function updPause(){const b=$('#ppause');if(!b)return;const on=paused.length>0;b.classList.toggle('on',on);b.innerHTML=on?'▶ Resume':'❚❚ Pause';document.querySelectorAll('[data-cid].pad').forEach(el=>el.classList.toggle('held',paused.some(p=>p.id===el.dataset.cid)))}
 function slot(c,a){
   if(!c)return`<div class="${a.cls} empty" ${a.attr} data-empty><span>+ Audio</span></div>`;
   const m=c.mode!=='trigger'?`<span>${MODES[c.mode][0]}</span>`:'';
-  return`<div class="${a.cls}${sel&&sel.id===c.id?' sel':''}" ${a.attr} data-cid="${c.id}" style="--c:${esc(c.color)}"><i class="prog"></i>${a.n!=null?`<span class="num">${a.n}</span>`:''}<span class="nm">${esc(c.name)}</span><span class="mt">${c.loop?'<b class="lp">LOOP</b>':''}${a.n!=null&&c.xf?'<b class="lp">XF</b>':''}${c.mute?'<b class="lp" style="color:#e0a92e">MUTE</b>':''}${m}${c.key?`<kbd>${esc(c.key.l)}</kbd>`:''}${c.midi?`<kbd>${esc(c.midi.l)}</kbd>`:''}<span class="tm">${BUF.get(c.buf)?fmt(clipLen(c)):'未読込'}</span></span><button class="ed" data-act="edit" data-id="${c.id}" aria-label="${esc(c.name)} を編集">⋯</button></div>`}
+  return`<div class="${a.cls}${sel&&sel.id===c.id?' sel':''}" ${a.attr} data-cid="${c.id}" style="--c:${esc(c.color)}"><i class="prog"></i>${a.n!=null?`<span class="num">${a.n}</span>`:''}<span class="nm">${esc(c.name)}</span><span class="mt">${c.loop?`<b class="lp lpb">${LOOPI}LOOP</b>`:''}${a.n!=null&&c.xf?'<b class="lp">XF</b>':''}${c.mute?'<b class="lp" style="color:#e0a92e">MUTE</b>':''}${m}${c.key?`<kbd>${esc(c.key.l)}</kbd>`:''}${c.midi?`<kbd>${esc(c.midi.l)}</kbd>`:''}<span class="tm">${BUF.get(c.buf)?fmt(clipLen(c)):'未読込'}</span></span><button class="ed" data-act="edit" data-id="${c.id}" aria-label="${esc(c.name)} を編集">⋯</button></div>`}
 function renderBoard(){
   const B=$('#board');
   if(view==='m'){B.innerHTML=renderMix();document.querySelectorAll('.strip[data-mk]').forEach(el=>paintStrip(el.dataset.mk));fitMix()}
   else if(view==='s'){
-    const T=P.tracks;let h=`<div class="scroll"><div class="sg" style="--n:${T.length}"><div></div>`;
+    const T=P.tracks,ss=P.sesSize||'m';let h=`<div class="ptop"><button class="psb" data-act="preset" data-k="s" title="プリセットの保存・読み込み">Preset <b>${esc(P.sesPreset||'—')}</b> ▾</button><div class="psz ed-only"><span>Clip size</span><div class="seg">${[['s','S'],['m','M'],['l','L']].map(([k,n])=>`<button data-act="sessize" data-v="${k}" aria-pressed="${ss===k}">${n}</button>`).join('')}</div></div></div><div class="scroll"><div class="sg sz-${ss}" style="--n:${T.length}"><div></div>`;
     T.forEach((t,i)=>h+=`<div class="th" style="--c:${esc(t.color)}"><button class="tbtn" data-act="track" data-t="${i}" title="トラック設定">${esc(t.name)}</button><div class="thr"><button class="tdb${t.mute?' muted':''}" data-act="tomix" title="Mix 画面で音量を変える">${t.mute?'Muted':fdb(t.vol)+' dB'}</button><button class="stp" data-act="stopt" data-t="${i}" title="このトラックを停止">■</button></div></div>`);
     h+=`<button class="addt" data-act="addt" title="トラックを追加">+</button>`;
     for(let r=0;r<P.rows;r++){const s=P.scenes[r]||{};const lab=[s.key&&s.key.l,s.midi&&s.midi.l].filter(Boolean).join(' ');
-      h+=`<div class="sc${sel&&sel.kind==='scene'&&sel.r===r?' sel':''}" data-row="${r}"><button class="scl" data-act="scene" data-r="${r}" title="行 ${r+1} を一斉再生／再生中は停止">▶ ${r+1}</button><button class="scn" data-act="selscene" data-r="${r}">${lab?esc(lab):'Setup'}</button></div>`;
-      if(s.stop)h+=`<button class="stoprow${cur.r===r?' cur':''}" data-act="selscene" data-r="${r}" style="grid-column:span ${T.length}">■ STOP ROW — fade out all tracks</button>`;
-      else T.forEach((t,i)=>h+=slot(t.clips[r],{cls:'slot'+(cur.t===i&&cur.r===r?' cur':''),attr:`data-t="${i}" data-r="${r}"`}));h+='<div></div>'}
+      if(s.stop){
+        h+=`<div class="gapc">${show?'<span class="gstop">STOP</span>':`<button class="gsw" data-act="gapoff" data-r="${r}" aria-pressed="true" title="この停止をなくす">ON</button>`}</div><div class="stoprow${cur.r===r?' cur':''}" data-r="${r}" style="grid-column:span ${T.length}">■ STOP — fade out all</div><div></div>`;continue}
+      h+=`<div class="sc${sel&&sel.kind==='scene'&&sel.r===r?' sel':''}" data-row="${r}"><button class="scl" data-act="scene" data-r="${r}" title="この行を一斉再生／再生中は停止">▶ ${rn(r)}</button><button class="scn" data-act="selscene" data-r="${r}">${lab?esc(lab):'Setup'}</button>${show?'':`<div class="rpm"><button class="rbtn${armed==='rdel'+r?' armed':''}" data-act="rowdel" data-r="${r}" aria-label="この行を削除">${armed==='rdel'+r?'?':'−'}</button><button class="rbtn" data-act="rowadd" data-r="${r}" aria-label="下に行を追加">＋</button></div>`}</div>`;
+      T.forEach((t,i)=>h+=slot(t.clips[r],{cls:'slot'+(cur.t===i&&cur.r===r?' cur':''),attr:`data-t="${i}" data-r="${r}"`}));h+='<div></div>';
+      if(!show&&r<P.rows-1&&!isStop(r+1))h+=`<div class="gapc"><button class="gsw" data-act="gapon" data-after="${r}" aria-pressed="false" title="ここに停止を入れる">OFF</button></div><button class="gapoff" data-act="gapon" data-after="${r}" style="grid-column:span ${T.length}">停止なし（左の OFF を押すと、ここで全停止）</button><div></div>`}
     h+=`<div></div><button class="addr" data-act="addr" style="grid-column:2/-2">+ Add Row</button></div></div><div class="ptools stools"><button class="sbig" id="sbig" data-act="sbig">▶ Play Row 1</button></div>`;
     B.innerHTML=h;
   }else{
-    const pf=P.padFade??3;
-    B.innerHTML=`<div class="ptools"><button class="pfo" data-act="padfade" title="鳴っているパッドを ${pf} 秒でフェードアウト">Fade Out <small>${pf}s</small></button><button class="pco" data-act="padcut" title="鳴っているパッドを即座に止める">Cut Out</button><div class="seg pft" aria-label="フェード時間">${[1,2,3,5,10].map(v=>`<button data-act="padft" data-v="${v}" aria-pressed="${pf===v}">${v}s</button>`).join('')}</div></div><div class="pads">${P.pads.map((c,i)=>slot(c,{cls:'pad'+(pcur===i?' cur':''),attr:`data-i="${i}"`,n:i+1})).join('')}<button class="addp" data-act="addp">+ Add 4 Pads</button></div><p class="note">パッドは同時にいくつでも鳴ります。⋯ から「クロスフェード乗り移り」を ON にしたパッド同士は、押すとクロスフェードで入れ替わります（XF 表示）。同じパッドをもう一度押したときの動きは「再生モード」で決まります。</p>`;
+    const pf=P.padFade??3,pm=P.padMode||'poly';
+    const ps=P.padSize||'m';
+    B.innerHTML=`<div class="ptop"><button class="psb" data-act="preset" data-k="p" title="プリセットの保存・読み込み">Preset <b>${esc(P.padPreset||'—')}</b> ▾</button><div class="psz ed-only"><span>Pad size</span><div class="seg">${[['s','S'],['m','M'],['l','L']].map(([k,n])=>`<button data-act="padsize" data-v="${k}" aria-pressed="${ps===k}">${n}</button>`).join('')}</div></div></div><div class="pads ps-${ps}">${P.pads.map((c,i)=>padTile(c,i)).join('')}<button class="addp" data-act="addp">+ Add Pads</button></div>
+    <div class="ptools pdk">
+      <div class="pkrow"><div class="seg pmode" aria-label="プレイモード">${[['poly','Poly'],['mono','Mono'],['xfade','X-Fade']].map(([k,n])=>`<button data-act="padmode" data-v="${k}" aria-pressed="${pm===k}">${n}</button>`).join('')}</div>
+      <div class="seg pft" aria-label="フェード時間">${[.5,1,2,3,5].map(v=>`<button data-act="padft" data-v="${v}" aria-pressed="${pf===v}">${v}s</button>`).join('')}</div></div>
+      <div class="pkrow"><button class="ppa" id="ppause" data-act="padpause">❚❚ Pause</button><button class="pco" data-act="padcut">■ Stop</button><button class="pfo" data-act="padfade">Fade Out <small>${pf}s</small></button></div>
+    </div>`;
   }
   document.body.classList.toggle('padview',!!B.querySelector('.ptools'));document.body.classList.toggle('mixview',view==='m');
   const pt=B.querySelector('.ptools');if(pt){const m=()=>document.body.style.setProperty('--pth',pt.offsetHeight+'px');m();if(window.ResizeObserver){if(window._ptro)_ptro.disconnect();window._ptro=new ResizeObserver(m);_ptro.observe(pt)}}
   paint();updateGo();
 }
-function paintNow(){const N=$('#now');const ids=[...V.keys()];const k=ids.map(i=>i+(V.get(i).stopping?'s':'')).join();if(N.dataset.k===k)return;N.dataset.k=k;
+function paintNow(){const N=$('#now');if(!N)return;const ids=[...V.keys()];const k=ids.map(i=>i+(V.get(i).stopping?'s':'')).join();if(N.dataset.k===k)return;N.dataset.k=k;
   N.innerHTML=ids.map(id=>{const f=findClip(id);if(!f)return'';const v=V.get(id);const w=f.where.type==='s'?(P.tracks[f.where.t]||{}).name:'Pad '+(f.where.i+1);
-    return`<button class="nw${v.stopping?' stopping':''}" data-stopv="${id}" style="--c:${esc(f.clip.color)}" aria-label="${esc(f.clip.name)} を停止"><span class="nn">${esc(f.clip.name)}</span><span class="nt"></span><span class="nx">${esc(w)}${v.loop?' · Loop':''}</span><i class="np"></i></button>`}).join('')}
+    return`<button class="nw${v.stopping?' stopping':''}" data-stopv="${id}" style="--c:${esc(f.clip.color)}" aria-label="${esc(f.clip.name)} を停止"><span class="nn">${v.loop?LOOPI:''}${esc(f.clip.name)}</span><span class="nt"></span><span class="nx">${esc(w)}${v.loop?' · Loop':''}</span><i class="np"></i></button>`}).join('')}
 function paint(){paintNow();updBig();
   const RS=rowStates();
-  document.querySelectorAll('.sc[data-row]').forEach(el=>{const r=+el.dataset.row,on=RS.play===r,rd=RS.stby===r;el.classList.toggle('on',on);el.classList.toggle('ready',rd);el.querySelector('.scl').textContent=(on?'NOW ':rd?'NEXT ':isStop(r)?'STOP ':'▶ ')+(r+1);el.classList.toggle('stop',isStop(r))});
+  document.querySelectorAll('.sc[data-row]').forEach(el=>{const r=+el.dataset.row,on=RS.play===r,rd=RS.stby===r;el.classList.toggle('on',on);el.classList.toggle('ready',rd);el.querySelector('.scl').textContent=(on?'NOW ':rd?'NEXT ':isStop(r)?'STOP ':'▶ ')+rn(r);el.classList.toggle('stop',isStop(r))});
   document.querySelectorAll('.slot[data-r],.stoprow[data-r]').forEach(el=>{const r=+el.dataset.r;el.classList.toggle('rowp',RS.play===r);el.classList.toggle('rowq',RS.stby===r)});
-  document.querySelectorAll('[data-cid]').forEach(el=>{const v=V.get(el.dataset.cid);el.classList.toggle('on',!!v);el.classList.toggle('stopping',!!(v&&v.stopping));if(!v){const p=el.querySelector('.prog');if(p)p.style.width='0';const c=findClip(el.dataset.cid);if(c)el.querySelector('.tm').textContent=BUF.get(c.clip.buf)?fmt(clipLen(c.clip)):'未読込'}})}
+  document.querySelectorAll('[data-cid]').forEach(el=>{const v=V.get(el.dataset.cid);el.classList.toggle('on',!!v);el.classList.toggle('stopping',!!(v&&v.stopping));if(!v){const p=el.querySelector('.prog');if(p)p.style.width='0';const pe=el.querySelector('.pel');if(pe){pe.textContent='0:00';return}const c=findClip(el.dataset.cid);if(c)el.querySelector('.tm').textContent=BUF.get(c.clip.buf)?fmt(clipLen(c.clip)):'未読込'}})}
 function tick(){const now=ctx.currentTime;tickMeters();
-  document.querySelectorAll('#now [data-stopv]').forEach(el=>{const v=V.get(el.dataset.stopv);if(!v)return;const e=Math.max(0,now-v.t0);const p=v.loop?(e%v.len)/v.len:Math.min(1,e/v.len);el.querySelector('.np').style.width=(p*100).toFixed(2)+'%';el.querySelector('.nt').textContent=v.loop?'⟲ '+fmt(e%v.len):'-'+fmt(v.len-Math.min(e,v.len))});document.querySelectorAll('[data-cid].on').forEach(el=>{const v=V.get(el.dataset.cid);if(!v)return;const e=Math.max(0,now-v.t0);const p=v.loop?(e%v.len)/v.len:Math.min(1,e/v.len);el.querySelector('.prog').style.width=(p*100).toFixed(2)+'%';el.querySelector('.tm').textContent=v.loop?'⟲ '+fmt(e%v.len):'-'+fmt(v.len-Math.min(e,v.len))});requestAnimationFrame(tick)}
+  document.querySelectorAll('#now [data-stopv]').forEach(el=>{const v=V.get(el.dataset.stopv);if(!v)return;const e=Math.max(0,now-v.t0);const p=v.loop?(e%v.len)/v.len:Math.min(1,e/v.len);el.querySelector('.np').style.width=(p*100).toFixed(2)+'%';el.querySelector('.nt').textContent=v.loop?fmt(e%v.len):'-'+fmt(v.len-Math.min(e,v.len))});document.querySelectorAll('[data-cid].on').forEach(el=>{const v=V.get(el.dataset.cid);if(!v)return;const e=Math.max(0,now-v.t0);const p=v.loop?(e%v.len)/v.len:Math.min(1,e/v.len);el.querySelector('.prog').style.width=(p*100).toFixed(2)+'%';const pe=el.querySelector('.pel');if(pe){pe.textContent=fmtS(v.loop?e%v.len:Math.min(e,v.len));return}el.querySelector('.tm').textContent=v.loop?fmt(e%v.len):'-'+fmt(v.len-Math.min(e,v.len))});requestAnimationFrame(tick)}
 function cueClip(){return view==='s'?(P.tracks[cur.t]||{clips:[]}).clips[cur.r]:P.pads[pcur]}
 /* 再生中の行と、次に再生ボタンで流れる「待機中」の行 */
 function rowStates(){if(!P||view!=='s')return{play:null,stby:null};const play=sceneOn!=null&&rowPlaying(sceneOn)?sceneOn:null;const stby=stbyRow();return{play,stby:stby==null?null:stby}}
 function updBig(){const b=$('#sbig');if(!b)return;let t,stop=false;
   const r=stbyRow();
-  if(goEnd)t='End ・ tap to rewind to the top';else if(r==null)t='No rows';else{stop=isStop(r);t=stop?'■ Stop All (Row '+(r+1)+')':'▶ Play Row '+(r+1)}
+  if(goEnd)t='End ・ tap to rewind to the top';else if(r==null)t='No rows';else{stop=isStop(r);t=stop?'■ Stop All':'▶ Play Row '+rn(r)}
   b.textContent=t;b.classList.toggle('stopping-now',stop)}
-function updateGo(){updBig();const g=$('#gonext');if(view!=='p'){if(goEnd){g.textContent='End';return}const r=stbyRow();g.textContent=r==null?'—':isStop(r)?'Row '+(r+1)+': Stop All':'Row '+(r+1);return}const c=cueClip();g.textContent=c?c.name:'—'}
+function updateGo(){updBig();const g=$('#gonext');if(!g)return;if(view!=='p'){if(goEnd){g.textContent='End';return}const r=stbyRow();g.textContent=r==null?'—':isStop(r)?'Stop All':'Row '+rn(r);return}const c=cueClip();g.textContent=c?c.name:'—'}
 function setCur(){document.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));const el=view==='s'?document.querySelector(`.slot[data-t="${cur.t}"][data-r="${cur.r}"]`):document.querySelector(`.pad[data-i="${pcur}"]`);if(el){el.classList.add('cur');el.scrollIntoView({block:'nearest',inline:'nearest'})}updateGo()}
 
 function bindRow(label,kind,obj){const lk=learn&&learn.kind===kind;const v=obj[kind==='key'?'key':'midi'];
@@ -481,6 +601,20 @@ function bindRow(label,kind,obj){const lk=learn&&learn.kind===kind;const v=obj[k
 function renderInsp(){
   const I=$('#insp');
   if(!sel){I.classList.remove('open');$('#scrim').classList.remove('open');return}
+  if(sel.kind==='preset'){const k=sel.k||'p',C=PCFG[k],L=C.list(),cur=C.cur(),isUser=L.some(p=>p.name===cur),A=x=>armed===x+':'+k;
+    I.innerHTML=`<div class="ih"><h2>${C.title}</h2><button data-act="close" aria-label="閉じる">Close</button></div>
+    <p class="hint" style="margin:0">今の ${C.what}：<b style="color:var(--hi)">${esc(cur||'（名前なし）')}</b>　${C.desc}</p>
+    <label>名前<input type="text" id="pname" value="${esc(isUser?cur:'')}" placeholder="Name"></label>
+    <div class="row"><button data-act="psave" data-k="${k}">Save</button>${isUser?`<button data-act="psave" data-k="${k}" data-over="1">Overwrite “${esc(cur)}”</button>`:''}</div>
+    <h3 class="plh">Load</h3>
+    <div class="plist">
+      <div class="pitem"><span><b>${C.builtin[0]}</b><small>${C.builtin[1]}</small></span><button data-act="pload" data-k="${k}" data-v="builtin">${A('pl:builtin')?'Tap again':'Load'}</button></div>
+      ${L.map((p,i)=>`<div class="pitem"><span><b>${esc(p.name)}</b><small>${C.count(p)}</small></span><button data-act="pload" data-k="${k}" data-v="${i}">${A('pl:'+i)?'Tap again':'Load'}</button><button class="danger" data-act="pdel" data-k="${k}" data-v="${i}" aria-label="${esc(p.name)} を削除">${A('pd:'+i)?'Delete?':'×'}</button></div>`).join('')}
+      ${L.length?'':'<p class="hint" style="margin:4px 0 0">保存したプリセットはここに並びます。</p>'}
+    </div>
+    <button class="danger" data-act="pclear" data-k="${k}" style="margin-top:8px">${A('pclear')?'Tap again: clear '+C.what:'All Clear'}</button>
+    <p class="hint">Load と All Clear は、今の ${C.what} を入れ替えます（${C.other} はそのまま）。残したいときは先に Save してください。読み込むときは確認のため2回押しです。</p>`;
+    return}
   if(sel.kind==='gen'){const on=!!GEN.nodes;
     I.innerHTML=`<div class="ih"><h2>基準信号</h2><button data-act="close" aria-label="閉じる">Close</button></div>
     <div class="seg">${Object.entries(GTYPES).map(([k,n])=>`<button data-act="gtype" data-v="${k}" aria-pressed="${GEN.type===k}">${n}</button>`).join('')}</div>
@@ -500,10 +634,6 @@ function renderInsp(){
     <div><div class="seg">${Object.entries(MODES).map(([k,m])=>`<button data-act="mode" data-m="${k}" aria-pressed="${c.mode===k}">${m[0]}</button>`).join('')}</div></div>
     <p class="hint">${MODES[c.mode][1]}</p>
     <button class="tog" data-act="loop" aria-pressed="${c.loop}">Loop ${c.loop?'ON':'OFF'}</button>
-    ${f.where.type==='p'?`<button class="tog" data-act="xf" aria-pressed="${!!c.xf}">Crossfade ${c.xf?'ON':'OFF'}</button>
-    <p class="hint">ON のパッド同士は、別のパッドを押すと今鳴っている曲がフェードアウトし、新しい曲がフェードインで入れ替わります。OFF のパッド（SE など）は重ねて鳴ります。</p>
-    ${c.xf?`<label>クロスフェード時間（秒）<input type="number" data-f="xft" min="0" step="0.1" value="${c.xft??2}"></label>`:''}
-    <div class="row"><button data-act="xfall" data-v="1">All Pads ON</button><button data-act="xfall" data-v="0">All Pads OFF</button></div>`:''}
     <label>音量 <output id="vo">${dB(c.vol)}</output><input type="range" data-f="vol" min="0" max="2" step="0.01" value="${c.vol}"></label>
     <div class="two"><label>フェードイン（秒）<input type="number" data-f="fi" min="0" step="0.1" value="${c.fi}"></label><label>フェードアウト（秒）<input type="number" data-f="fo" min="0" step="0.1" value="${c.fo}"></label></div>
     <div class="two"><label>開始位置（秒）<input type="number" data-f="inS" min="0" step="0.1" value="${c.inS}"></label><label>終了位置（0＝最後）<input type="number" data-f="outS" min="0" step="0.1" value="${c.outS}"></label></div>
@@ -511,7 +641,7 @@ function renderInsp(){
     <div class="sw">${COLORS.map(x=>`<button data-act="col" data-c="${x}" style="--c:${x}" aria-pressed="${c.color===x}" aria-label="色"></button>`).join('')}</div>
     <div class="row"><button data-act="test">▶ Play</button><button data-act="stopc">■ Stop</button><button data-act="dup">Duplicate</button><button data-act="del" class="danger">${armed==='del'?'Tap again to delete':'Delete'}</button></div>`;
   }else if(sel.kind==='scene'){const s=P.scenes[sel.r];if(!s){sel=null;return renderInsp()}
-    I.innerHTML=`<div class="ih"><h2>行 ${sel.r+1}</h2><button data-act="close" aria-label="閉じる">Close</button></div><p class="hint" style="margin:0">この行のクリップを全トラック一斉に再生します。空のトラックは停止します。<br>行のキー/MIDI は、下の大きなボタンと同じ「送り」として働きます。押すたびに NEXT（黄）の行を再生して次へ進み、停止行に来たら全停止します。1行目にだけ割り当てれば、同じキーで最後まで進められます。</p><button class="tog" data-act="stoprow" aria-pressed="${!!s.stop}">Stop Row ${s.stop?'ON':'OFF'}</button><p class="hint">停止行は GO（スペース）で来たときに、鳴っている曲を全部フェードアウトで止めます。停止行が無ければ、GO で次の行がそのまま再生されます。</p>${bindRow('キー','key',s)}${bindRow('MIDI','midi',s)}<div class="row"><button data-act="scene" data-r="${sel.r}">${s.stop?'■ Stop All':'▶ Play Row'}</button><button data-act="insstop">Insert Stop Row Below</button><button data-act="insrow">Insert Row Below</button><button data-act="delrow" class="danger">${armed==='delrow'?'Tap again to delete':'Delete Row'}</button></div>`;
+    I.innerHTML=`<div class="ih"><h2>${isStop(sel.r)?'停止行':'行 '+rn(sel.r)}</h2><button data-act="close" aria-label="閉じる">Close</button></div><p class="hint" style="margin:0">この行のクリップを全トラック一斉に再生します。空のトラックは停止します。<br>行のキー/MIDI は、下の大きなボタンと同じ「送り」として働きます。押すたびに NEXT（黄）の行を再生して次へ進み、停止行に来たら全停止します。1行目にだけ割り当てれば、同じキーで最後まで進められます。</p>${bindRow('キー','key',s)}${bindRow('MIDI','midi',s)}<div class="row"><button data-act="scene" data-r="${sel.r}">${s.stop?'■ Stop All':'▶ Play Row'}</button></div><p class="hint">行の追加・削除は、Edit 中に行の左に出る ＋ / − で行います。</p>`;
   }else if(sel.kind==='track'){const i=P.tracks.findIndex(t=>t.id===sel.tid);if(i<0){sel=null;return renderInsp()}const t=P.tracks[i];
     I.innerHTML=`<div class="ih"><h2>トラック</h2><button data-act="close" aria-label="閉じる">Close</button></div><label>名前<input type="text" data-f="tname" value="${esc(t.name)}"></label><p class="hint" style="margin:0">トラック内は常に1曲だけ鳴ります。BGM 用、SE 用など役割ごとに分けると切り替えが楽です。</p><div class="sw">${COLORS.map(x=>`<button data-act="tcol" data-c="${x}" style="--c:${x}" aria-pressed="${t.color===x}" aria-label="色"></button>`).join('')}</div><div class="row"><button data-act="tmove" data-d="-1">← Move Left</button><button data-act="tmove" data-d="1">Move Right →</button><button data-act="tdel" class="danger">${armed==='tdel'?'Tap again to delete':'Delete Track'}</button></div>`;
   }
@@ -591,7 +721,7 @@ function edit(id){if(guard())return;sel={kind:'clip',id};armed=null;learn=null;r
 $('#scrim').addEventListener('click',closeInsp);
 function act(a,b){
   const f=sel&&sel.kind==='clip'?findClip(sel.id):null,c=f&&f.clip;
-  if(a!=='del'&&a!=='delrow'&&a!=='tdel'&&a!=='reset')armed=null;
+  if(!['del','delrow','tdel','reset','rowdel','pload','pdel','pclear'].includes(a)){if(String(armed).startsWith('rdel')){armed=null;renderBoard()}else armed=null}
   switch(a){
   case'edit':edit(b.dataset.id);break;
   case'close':closeInsp();break;
@@ -609,10 +739,26 @@ function act(a,b){
   case'zero':mixSet(b.dataset.mk,1);break;
   case'mixtab':mixTab=b.dataset.v;renderBoard();break;
   case'mute':{const mk=b.dataset.mk;const pc=padClip(mk);if(pc)pc.mute=!pc.mute;else if(mk==='pads')P.padMute=!P.padMute;else{const t=P.tracks.find(x=>'t:'+x.id===mk);if(t)t.mute=!t.mute}applyMix(mk);paintStrip(mk);save();break}
-  case'padfade':{const f=P.padFade??3;for(const[id,v]of V)if(v.where.type==='p')stopClip(id,f);break}
-  case'padcut':for(const[id,v]of V)if(v.where.type==='p')stopClip(id,.01);break;
+  case'padfade':{paused=[];updPause();const f=P.padFade??3;for(const[id,v]of V)if(v.where.type==='p')stopClip(id,f);break}
+  case'padcut':paused=[];updPause();for(const[id,v]of V)if(v.where.type==='p')stopClip(id,.01);break;
+  case'padpause':pausePads();break;
+  case'rowadd':{const r=+b.dataset.r;insertRow(r+1,false);save();renderBoard();break}
+  case'rowdel':{const r=+b.dataset.r,has=P.tracks.some(t=>t.clips[r]);if(P.rows-P.scenes.filter(x=>x&&x.stop).length<=1){toast('最後の1行は消せません');break}
+    if(has&&armed!=='rdel'+r){armed='rdel'+r;renderBoard();toast('クリップが入っています。もう一度 − を押すと削除します');break}
+    armed=null;deleteRow(r);if(isStop(r)&&(r===0||isStop(r-1)))deleteRow(r);save();renderBoard();break}
+  case'gapon':{const a=+b.dataset.after;insertRow(a+1,true);save();renderBoard();break}
+  case'gapoff':{const r=+b.dataset.r;if(isStop(r))deleteRow(r);save();renderBoard();break}
+  case'sessize':P.sesSize=b.dataset.v;save();renderBoard();break;
+  case'preset':sel={kind:'preset',k:b.dataset.k||'p'};learn=null;armed=null;render();openInsp();break;
+  case'psave':{const k=b.dataset.k||'p',C=PCFG[k],nm=($('#pname').value||'').trim()||(b.dataset.over?C.cur():'');if(!nm){toast('名前を入れてください');$('#pname').focus();break}
+    const L=C.list(true),data=C.snap(nm),i=L.findIndex(p=>p.name===nm);if(i>=0)L[i]=data;else L.push(data);C.setCur(nm);save();renderInsp();renderBoard();toast(`「${nm}」を保存しました`);break}
+  case'pload':{const k=b.dataset.k||'p',v=b.dataset.v;if(PCFG[k].has()&&armed!=='pl:'+v+':'+k){armed='pl:'+v+':'+k;renderInsp();break}armed=null;presetLoad(k,v);break}
+  case'pdel':{const k=b.dataset.k||'p',i=+b.dataset.v,C=PCFG[k];if(armed!=='pd:'+i+':'+k){armed='pd:'+i+':'+k;renderInsp();break}armed=null;const L=C.list(true),p=L[i];L.splice(i,1);if(C.cur()===p.name)C.setCur(null);gcAudio();save();renderInsp();renderBoard();toast(`「${p.name}」を削除しました`);break}
+  case'pclear':{const k=b.dataset.k||'p';if(armed!=='pclear:'+k){armed='pclear:'+k;renderInsp();break}armed=null;PCFG[k].clear();gcAudio();save();render();toast(k==='p'?'Pads を空にしました':'Session を空にしました');break}
+  case'padsize':P.padSize=b.dataset.v;save();renderBoard();break;
+  case'padmode':P.padMode=b.dataset.v;save();renderBoard();toast({poly:'Poly：パッドを重ねて鳴らせます',mono:'Mono：新しいパッドを押すと、前のパッドは止まります',xfade:`X-Fade：新しいパッドを押すと ${P.padFade??3} 秒でクロスフェードします`}[P.padMode]);break;
   case'padft':P.padFade=+b.dataset.v;save();renderBoard();break;
-  case'addp':for(let i=0;i<4;i++)P.pads.push(null);save();renderBoard();break;
+  case'addp':for(let i=0;i<(innerWidth<=700?3:4);i++)P.pads.push(null);save();renderBoard();break;
   case'scene':launchScene(+b.dataset.r);break;
   case'selscene':if(guard())break;sel={kind:'scene',r:+b.dataset.r};cur.r=sel.r;ready=null;goEnd=false;learn=null;render();openInsp();break;
   case'stoprow':{const r=sel.r;if(!P.scenes[r].stop&&P.tracks.some(t=>t.clips[r])){toast('クリップのない行だけ停止行にできます（「下に停止行を挿入」が便利です）');break}P.scenes[r].stop=!P.scenes[r].stop;save();render();break}
@@ -660,22 +806,22 @@ $('#insp').addEventListener('input',e=>{const g=e.target.dataset.g;
 const VH={s:'#session',p:'#pads',m:'#mix'};const hv=()=>location.hash==='#pads'?'p':location.hash==='#mix'?'m':'s';
 function setTabs(){['s','p','m'].forEach(k=>$('#tab-'+k).setAttribute('aria-selected',view===k))}
 function setView(v){if(v==='m'&&view!=='m')mixTab=view==='p'?'p':'s';view=v;setTabs();try{history.replaceState(null,'',VH[v])}catch(e){}renderBoard()}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{b.blur();setView(b.dataset.view)}));
 addEventListener('hashchange',()=>{const v=hv();if(v!==view)setView(v)});
 function go(){
   if(view!=='p'){goRow();return}
   const c=cueClip();if(c)launch(c.id,{force:true});
   let n=pcur+1;while(n<P.pads.length&&!P.pads[n])n++;if(n<P.pads.length)pcur=n;
   setCur()}
-$('#go').addEventListener('click',go);
-$('#now').addEventListener('click',e=>{const b=e.target.closest('[data-stopv]');if(b)stopClip(b.dataset.stopv)});
 function setShow(on){show=on;document.body.classList.toggle('show',on);const b=$('#editbtn');b.setAttribute('aria-pressed',!on);b.textContent=on?'Edit':'Done';if(on){sel=null;learn=null;render()}else renderBoard();try{localStorage.setItem('pd-show',on?'1':'0')}catch(e){}}
 $('#editbtn').addEventListener('click',()=>setShow(!show));
 $('#genbtn').addEventListener('click',()=>{sel={kind:'gen'};learn=null;armed=null;render();openInsp()});
-function setBright(v){$('#dim').style.opacity=(1-v).toFixed(2);$('#bright').value=v;try{localStorage.setItem('pd-bright',v)}catch(e){}}
-$('#bright').addEventListener('input',e=>setBright(+e.target.value));
+
 $('#stopall').addEventListener('click',e=>stopAll(e.shiftKey?.01:null));
 $('#mvol').addEventListener('input',e=>{P.master=+e.target.value;master.gain.setTargetAtTime(P.master,ctx.currentTime,.02);paintStrip('master');save()});
+$('#drumkit').addEventListener('click',async e=>{const b=e.currentTarget;const has=P.pads.some(Boolean);
+  if(has&&armed!=='drums'){armed='drums';b.textContent='Tap again: replace Pads 1–16';b.classList.add('danger');setTimeout(()=>{if(armed==='drums'){armed=null;b.textContent='Load Drum Kit to Pads';b.classList.remove('danger')}},3000);return}
+  armed=null;b.textContent='Loading…';b.classList.remove('danger');wake();await loadDrums();P.padPreset='Drum Kit';save();render();b.textContent='Load Drum Kit to Pads';toast('Pads にドラムキットを読み込みました（キー 1〜0）')});
 $('#reset').addEventListener('click',async e=>{const b=e.currentTarget;if(armed!=='reset'){armed='reset';b.textContent='Tap again to clear all';b.classList.add('danger');setTimeout(()=>{if(armed==='reset'){armed=null;b.textContent='Clear All & New';b.classList.remove('danger')}},3000);return}
   armed=null;b.textContent='Clear All & New';b.classList.remove('danger');stopAll(.01);P=newProject();sel=null;ready=sceneOn=null;goEnd=false;cur={t:0,r:0};pcur=0;for(const k of [...BUF.keys()]){BUF.delete(k);del('audio',k)}master.gain.value=P.master;$('#mvol').value=P.master;save();render();toast('空のプロジェクトを作りました')});
 
@@ -733,14 +879,49 @@ const DEMO=[
   ['ピンポン',2,false,oc=>{tone(oc,784,0,1,'sine',.3);tone(oc,1568,0,.5,'sine',.05);tone(oc,622,.45,1.4,'sine',.3)}],
   ['ジングル',2.2,false,oc=>{const n=[523,659,784,1047];n.forEach((f,i)=>tone(oc,f,i*.14,.5,'triangle',.22));n.forEach(f=>tone(oc,f,.62,1.5,'triangle',.1))}],
   ['拍手',3.6,false,oc=>{const nb=noise(oc,1);for(let i=0;i<160;i++){const t=Math.random()**1.6*3;burst(oc,nb,t,.04,'bandpass',900+Math.random()*1400,(.1+Math.random()*.25)*(1-t/3.4))}}]];
-async function demo(){const ids=[];for(const[,dur,,fn]of DEMO){const b=await synth(dur,fn),id=uid();BUF.set(id,b);put('audio',id,wav(b));ids.push(id)}
-  const T=P.tracks,mk=(k,col,key)=>{const[n,,loop]=DEMO[k];const c=newClip(n,ids[k],col);c.loop=loop;if(k===0)c.fo=2;if(k===1){c.fi=1;c.fo=2}if(key)c.key=key;return c};
+async function loadSesDemo(){stopSide('s');const np=newProject();P.tracks=np.tracks;P.rows=np.rows;P.scenes=np.scenes;
+  const ids=[];for(const[,dur,,fn]of DEMO){const b=await synth(dur,fn),id=uid();BUF.set(id,b);put('audio',id,wav(b));ids.push(id)}
+  const pk=keySet('p'),T=P.tracks,mk=(k,col,key)=>{const[n,,loop]=DEMO[k];const c=newClip(n,ids[k],col);c.loop=loop;if(k===0)c.fo=2;if(k===1){c.fi=1;c.fo=2}if(key&&!pk.has(key.c))c.key=key;return c};
   T[0].clips[0]=mk(0,T[0].color,{c:'KeyQ',l:'Q'});T[0].clips[1]=mk(1,T[0].color,{c:'KeyA',l:'A'});
   T[1].clips[0]=mk(2,T[1].color,{c:'KeyW',l:'W'});T[1].clips[1]=mk(3,T[1].color,{c:'KeyS',l:'S'});
   T[2].clips[0]=mk(4,T[2].color,{c:'KeyE',l:'E'});T[2].clips[1]=mk(5,T[2].color,{c:'KeyD',l:'D'});
-  T[1].clips[1].mode='trigger';T[0].clips[1].mode='toggle';
-  for(let k=0;k<6;k++){const c=mk(k,COLORS[[6,5,0,1,2,8][k]],{c:'Digit'+(k+1),l:String(k+1)});if(k<2)c.mode='toggle';P.pads[k]=c}
+  T[0].clips[1].mode='toggle';P.sesPreset='Demo'}
+async function demo(){await loadSesDemo();
+  await loadDrums();P.padPreset='Drum Kit';
   save()}
+
+/* ---------- ドラムキット（Pads の初期音源。すべてこの場で合成） ---------- */
+function metal(oc,t,d,hp,amp,bpf){const g=oc.createGain(),bp=oc.createBiquadFilter(),h=oc.createBiquadFilter();bp.type='bandpass';bp.frequency.value=bpf||10000;h.type='highpass';h.frequency.value=hp;
+  [2,3,4.16,5.43,6.79,8.21].forEach(r=>{const o=oc.createOscillator();o.type='square';o.frequency.value=40*r;o.connect(bp);o.start(t);o.stop(t+d+.05)});
+  bp.connect(h);h.connect(g);g.connect(oc.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+d)}
+function drop(oc,t,f0,f1,dt,d,amp,type){const o=oc.createOscillator(),g=oc.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dt);
+  g.gain.setValueAtTime(amp,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(oc.destination);o.start(t);o.stop(t+d+.05)}
+const DRUMS=[
+ ['Kick',.6,oc=>{drop(oc,0,160,45,.14,.55,1);burst(oc,noise(oc,1),0,.012,'lowpass',3000,.4)},'#d4574a'],
+ ['Snare',.4,oc=>{burst(oc,noise(oc,1),0,.22,'highpass',1500,.7);drop(oc,0,240,170,.05,.13,.55,'triangle')},'#d98a44'],
+ ['Clap',.5,oc=>{const n=noise(oc,1);[0,.011,.022].forEach(t=>burst(oc,n,t,.03,'bandpass',1100,.9));burst(oc,n,.033,.25,'bandpass',1200,.6)},'#cdb04c'],
+ ['Snap',.25,oc=>{burst(oc,noise(oc,1),0,.05,'bandpass',2600,.9);tone(oc,1800,0,.04,'sine',.3)},'#93b44a'],
+ ['Hi-Hat Closed',.15,oc=>metal(oc,0,.07,7000,.9),'#46a5a1'],
+ ['Hi-Hat Open',.7,oc=>metal(oc,0,.5,7000,.8),'#46a5a1'],
+ ['Hi-Hat Pedal',.2,oc=>metal(oc,0,.12,6000,.6,8000),'#46a5a1'],
+ ['Rim',.15,oc=>{tone(oc,1700,0,.04,'triangle',.7);burst(oc,noise(oc,1),0,.015,'highpass',3000,.5)},'#b89a78'],
+ ['Tom High',.6,oc=>drop(oc,0,300,190,.12,.45,.9),'#5a8fd0'],
+ ['Tom Mid',.7,oc=>drop(oc,0,210,130,.14,.55,.9),'#5a8fd0'],
+ ['Tom Low',.9,oc=>drop(oc,0,140,80,.16,.7,.95),'#5a8fd0'],
+ ['Cowbell',.4,oc=>{const g=oc.createGain(),bp=oc.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2640;bp.Q.value=1;[540,800].forEach(f=>{const o=oc.createOscillator();o.type='square';o.frequency.value=f;o.connect(bp);o.start(0);o.stop(.4)});bp.connect(g);g.connect(oc.destination);g.gain.setValueAtTime(.8,0);g.gain.exponentialRampToValueAtTime(.0001,.35)},'#cc6c9e'],
+ ['Crash',2.2,oc=>{metal(oc,0,2,5000,.7,9000);burst(oc,noise(oc,2.5),0,1.8,'highpass',6000,.35)},'#a46ad0'],
+ ['Ride',1.6,oc=>{metal(oc,0,1.4,6000,.45,8000);tone(oc,3100,0,1.2,'sine',.06);tone(oc,4650,0,.9,'sine',.04)},'#7d7ad6'],
+ ['Shaker',.25,oc=>{const s2=oc.createBufferSource();s2.buffer=noise(oc,1);const f=oc.createBiquadFilter();f.type='highpass';f.frequency.value=5000;const g=oc.createGain();g.gain.setValueAtTime(0,0);g.gain.linearRampToValueAtTime(.6,.03);g.gain.exponentialRampToValueAtTime(.0001,.2);s2.connect(f);f.connect(g);g.connect(oc.destination);s2.start(0)},'#8f9096'],
+ ['Tambourine',.5,oc=>{metal(oc,0,.35,8000,.5);const n=noise(oc,1);[0,.03,.06].forEach(t=>burst(oc,n,t,.12,'highpass',9000,.35))},'#8f9096']];
+async function drumBuf(dur,fn){const b=await synth(dur,fn);let pk=0;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++){const x=Math.abs(d[i]);if(x>pk)pk=x}}
+  if(pk>0){const k=.85/pk;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)d[i]*=k}}return b}
+const PADKEYS=['1','2','3','4','5','6','7','8','9','0'];
+async function loadDrums(){
+  for(const p of P.pads)if(p&&V.has(p.id))stopClip(p.id,.02);
+  while(P.pads.length<DRUMS.length)P.pads.push(null);
+  for(let i=0;i<DRUMS.length;i++){const[n,dur,fn,col]=DRUMS[i];const b=await drumBuf(dur,fn),id=uid();BUF.set(id,b);put('audio',id,wav(b));
+    const c=newClip(n,id,col);c.fo=.05;if(i<PADKEYS.length){const k=PADKEYS[i];allBindables(o=>{if(o.key&&o.key.c==='Digit'+k)o.key=null});c.key={c:'Digit'+k,l:k}}P.pads[i]=c}
+  P.padMode='poly';gcAudio()}
 
 /* ---------- 起動 ---------- */
 (async()=>{
@@ -749,8 +930,8 @@ async function demo(){const ids=[];for(const[,dur,,fn]of DEMO){const b=await syn
   else{P=newProject();try{await demo()}catch(e){}}
   master.gain.value=P.master;$('#mvol').value=P.master;padBus.gain.value=P.padMute?0:(P.padVol??1);
   $('#st').textContent=db?(NATIVE?'この端末に自動保存されています':'このブラウザに自動保存されています'):'この環境では保存されません';
-  let sv=null,bv=1;try{sv=localStorage.getItem('pd-show');bv=parseFloat(localStorage.getItem('pd-bright'))||1}catch(e){}
-  setBright(bv);setShow(sv!=='0');let tv=null;try{tv=localStorage.getItem('pd-touch')}catch(e){}setTouch(tv==='1');
+  let sv=null;try{sv=localStorage.getItem('pd-show');localStorage.removeItem('pd-bright')}catch(e){}
+  setShow(sv!=='0');let tv=null;try{tv=localStorage.getItem('pd-touch')}catch(e){}setTouch(tv==='1');
   if(NATIVE)initMidi();
   view=hv();setTabs();
   render();requestAnimationFrame(tick);
