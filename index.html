@@ -290,7 +290,6 @@ body.mixview .now{display:none}.zero,.tk.mn{display:none}.strip{grid-template-ro
   </div>
   <button class="stopall" id="stopall" title="Esc：フェードアウトで全停止 / Shift+Esc：即停止">Stop All</button>
   <span class="sp"></span>
-  <label class="mv mvm">音量<input type="range" id="mvol" min="0" max="2" step="0.01" aria-label="マスター音量"></label>
   <button id="genbtn" aria-pressed="false" title="基準信号：ピンクノイズ・ホワイトノイズ・サイン波">Signal</button>
   <button id="editbtn" aria-pressed="false" title="押すと曲の読み込みや設定ができます。もう一度押すと編集を終えて、誤操作を防ぐ状態に戻ります">Edit</button>
 </header>
@@ -366,7 +365,7 @@ function save(){clearTimeout(saveT);saveT=setTimeout(()=>put('kv','project',P),4
 const decode=ab=>new Promise((res,rej)=>ctx.decodeAudioData(ab.slice(0),res,rej));
 
 /* ---------- データ ---------- */
-function newProject(){return{rows:8,master:.9,
+function newProject(){return{rows:8,master:1,
   tracks:['BGM','SE 1','SE 2','ガヤ'].map((n,i)=>({id:uid(),name:n,color:COLORS[[6,0,3,8][i]],vol:1,clips:Array(8).fill(null)})),
   scenes:Array.from({length:8},()=>({key:null,midi:null})),pads:Array(16).fill(null)}}
 function newClip(name,buf,color){return{id:uid(),name,buf,color,loop:false,mode:'trigger',vol:1,fi:0,fo:.3,inS:0,outS:0,key:null,midi:null}}
@@ -625,7 +624,7 @@ function renderInsp(){
     <div class="seg">${[['both','L + R'],['L','L only'],['R','R only']].map(([k,n])=>`<button data-act="gch" data-v="${k}" aria-pressed="${GEN.ch===k}">${n}</button>`).join('')}</div>
     <button class="tog" data-act="gon" aria-pressed="${on}" style="min-height:56px;font-size:17px">${on?'■ Stop Output':'▶ Start Output'}</button>
     ${GEN.type!=='sine'&&GEN.db>-10?'<p class="hint" style="color:var(--gol)">ノイズはピークが RMS より 10dB 以上高くなります。-10 dBFS を超えると音割れすることがあります。</p>':''}
-    <p class="hint">スピーカーやアンプの音量を下げてから出力してください。全停止（Esc）でも止まります。<br>ノイズは RMS 値、サイン波はフルスケールのサイン波を 0 dBFS とする基準（AES17）で、どちらも同じ dBFS 表示ならメーター上の RMS がそろいます。マスター音量は通さず、表示どおりのレベルで出ます。<br>動作中のサンプルレート：${ctx.sampleRate.toLocaleString()} Hz</p>`;
+    <p class="hint">スピーカーやアンプの音量を下げてから出力してください。全停止（Esc）でも止まります。<br>ノイズは RMS 値、サイン波はフルスケールのサイン波を 0 dBFS とする基準（AES17）で、どちらも同じ dBFS 表示ならメーター上の RMS がそろいます。マスター（Mix の Master フェーダー）は通さず、端末の音量を最大にしたとき、表示どおりの dBFS で出ます。<br>動作中のサンプルレート：${ctx.sampleRate.toLocaleString()} Hz</p>`;
     return}
   if(sel.kind==='clip'){const f=findClip(sel.id);if(!f){sel=null;return renderInsp()}const c=f.clip,b=BUF.get(c.buf);
     I.innerHTML=`<div class="ih"><h2>クリップ</h2><button data-act="close" aria-label="閉じる">Close</button></div>
@@ -818,12 +817,11 @@ $('#editbtn').addEventListener('click',()=>setShow(!show));
 $('#genbtn').addEventListener('click',()=>{sel={kind:'gen'};learn=null;armed=null;render();openInsp()});
 
 $('#stopall').addEventListener('click',e=>stopAll(e.shiftKey?.01:null));
-$('#mvol').addEventListener('input',e=>{P.master=+e.target.value;master.gain.setTargetAtTime(P.master,ctx.currentTime,.02);paintStrip('master');save()});
 $('#drumkit').addEventListener('click',async e=>{const b=e.currentTarget;const has=P.pads.some(Boolean);
   if(has&&armed!=='drums'){armed='drums';b.textContent='Tap again: replace Pads 1–16';b.classList.add('danger');setTimeout(()=>{if(armed==='drums'){armed=null;b.textContent='Load Drum Kit to Pads';b.classList.remove('danger')}},3000);return}
   armed=null;b.textContent='Loading…';b.classList.remove('danger');wake();await loadDrums();P.padPreset='Drum Kit';save();render();b.textContent='Load Drum Kit to Pads';toast('Pads にドラムキットを読み込みました（キー 1〜0）')});
 $('#reset').addEventListener('click',async e=>{const b=e.currentTarget;if(armed!=='reset'){armed='reset';b.textContent='Tap again to clear all';b.classList.add('danger');setTimeout(()=>{if(armed==='reset'){armed=null;b.textContent='Clear All & New';b.classList.remove('danger')}},3000);return}
-  armed=null;b.textContent='Clear All & New';b.classList.remove('danger');stopAll(.01);P=newProject();sel=null;ready=sceneOn=null;goEnd=false;cur={t:0,r:0};pcur=0;for(const k of [...BUF.keys()]){BUF.delete(k);del('audio',k)}master.gain.value=P.master;$('#mvol').value=P.master;save();render();toast('空のプロジェクトを作りました')});
+  armed=null;b.textContent='Clear All & New';b.classList.remove('danger');stopAll(.01);P=newProject();sel=null;ready=sceneOn=null;goEnd=false;cur={t:0,r:0};pcur=0;for(const k of [...BUF.keys()]){BUF.delete(k);del('audio',k)}master.gain.value=P.master;save();render();toast('空のプロジェクトを作りました')});
 
 /* ---------- キーボード ---------- */
 addEventListener('keydown',e=>{
@@ -928,7 +926,8 @@ async function loadDrums(){
   db=await idb();const stored=db?await get('kv','project'):null;
   if(stored&&stored.tracks){P=stored;const ids=new Set();eachClip(c=>ids.add(c.buf));for(const id of ids){const ab=await get('audio',id);if(ab){try{BUF.set(id,await decode(ab))}catch(e){}}}}
   else{P=newProject();try{await demo()}catch(e){}}
-  master.gain.value=P.master;$('#mvol').value=P.master;padBus.gain.value=P.padMute?0:(P.padVol??1);
+  if(P.master===.9&&!P.m0){P.master=1;P.m0=1;save()}   // 旧版の初期値(-0.9dB)は 0dB にそろえる
+  master.gain.value=P.master;padBus.gain.value=P.padMute?0:(P.padVol??1);
   $('#st').textContent=db?(NATIVE?'この端末に自動保存されています':'このブラウザに自動保存されています'):'この環境では保存されません';
   let sv=null;try{sv=localStorage.getItem('pd-show');localStorage.removeItem('pd-bright')}catch(e){}
   setShow(sv!=='0');let tv=null;try{tv=localStorage.getItem('pd-touch')}catch(e){}setTouch(tv==='1');

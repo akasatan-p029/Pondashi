@@ -1,5 +1,5 @@
 // ポン出しデッキ：オフラインで起動できるように画面ファイルを端末に保存する
-const CACHE = 'pondashi-v47';
+const CACHE = 'pondashi-v48';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
